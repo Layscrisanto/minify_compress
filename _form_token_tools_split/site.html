@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Template HTML5 extenso, acessível e responsivo, com componentes modernos em CSS e JS vanilla." />
+  <meta name="theme-color" content="#0ea5e9" />
+  <title>HTML Extenso • Template Completo</title>
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:title" content="HTML Extenso — Template Completo" />
+  <meta property="og:description" content="Página única com navegação, seções, componentes e boas práticas." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+
+  <style>
+    /* ======= Reset e base ======= */
+    *,*::before,*::after{box-sizing:border-box}
+    html:focus-within{scroll-behavior:smooth}
+    html,body{height:100%}
+    body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,"Noto Sans",sans-serif;color:var(--text);background:var(--bg)}
+    img,svg,video,canvas{display:block;max-width:100%}
+    a{color:inherit;text-decoration:none}
+    button,input,select,textarea{font:inherit;color:inherit}
+    :root{
+      --bg:#0b1020;/* será substituído conforme esquema */
+      --panel:#0f172a;
+      --panel-2:#111827;
+      --text:#e5e7eb;
+      --muted:#94a3b8;
+      --brand:#0ea5e9; /* sky-500 */
+      --brand-2:#38bdf8; /* sky-400 */
+      --ok:#10b981; --warn:#f59e0b; --err:#ef4444;
+      --ring:0 0 0 3px rgba(14,165,233,.35);
+      --radius:16px;
+      --shadow:0 10px 30px rgba(2,6,23,.35);
+      --container:1200px;
+    }
+    @media (prefers-color-scheme: light){
+      :root{--bg:#f8fafc;--panel:#ffffff;--panel-2:#f1f5f9;--text:#0f172a;--muted:#475569;--shadow:0 10px 30px rgba(2,6,23,.08)}
+    }
+    
+    /* ======= Utilitários ======= */
+    .container{max-width:var(--container);margin-inline:auto;padding:0 20px}
+    .grid{display:grid;gap:20px}
+    .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+    @media (max-width:1000px){.grid-4{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:800px){.grid-3{grid-template-columns:repeat(2,1fr)}.grid-2{grid-template-columns:1fr}}
+    .card{background:var(--panel);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid rgba(148,163,184,.12)}
+    .p-20{padding:20px}
+    .p-32{padding:32px}
+    .mt-40{margin-top:40px}
+    .mb-40{margin-bottom:40px}
+    .muted{color:var(--muted)}
+    .tag{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,rgba(56,189,248,.1),rgba(14,165,233,.08));color:var(--brand);border:1px solid rgba(14,165,233,.25);padding:6px 10px;border-radius:999px;font-weight:600}
+    .btn{display:inline-flex;align-items:center;gap:10px;border:1px solid transparent;padding:12px 16px;border-radius:12px;background:var(--brand);color:#fff;font-weight:700;letter-spacing:.2px;box-shadow:var(--shadow)}
+    .btn:hover{filter:brightness(1.05)}
+    .btn.outline{background:transparent;border-color:rgba(148,163,184,.25);color:var(--text)}
+    .btn.ghost{background:transparent;color:var(--brand)}
+    .btn:focus-visible{outline:none;box-shadow:var(--ring)}
+    .title{font-size:clamp(28px,4vw,44px);line-height:1.15;margin:0 0 12px}
+    .subtitle{font-size:clamp(18px,2.2vw,22px);margin:0;color:var(--muted)}
+    .section{padding:70px 0}
+    .kpi{font-size:clamp(32px,5vw,48px);font-weight:800}
+
+    /* ======= Cabeçalho ======= */
+    .skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+    .skip-link:focus{left:20px;top:20px;width:auto;height:auto;background:var(--brand);color:#fff;padding:8px 12px;border-radius:8px;z-index:9999}
+    header{position:sticky;top:0;z-index:50;background:linear-gradient(180deg,rgba(2,6,23,.9),rgba(2,6,23,.6));backdrop-filter:saturate(140%) blur(8px);border-bottom:1px solid rgba(148,163,184,.12)}
+    @media (prefers-color-scheme: light){header{background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.6))}}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:900}
+    .brand svg{width:28px;height:28px}
+    .nav a{padding:10px;border-radius:8px}
+    .nav a:hover{background:rgba(148,163,184,.12)}
+    .menu{display:flex;gap:8px;align-items:center}
+    .menu-btn{display:none}
+    @media (max-width:900px){
+      .menu{display:none;position:absolute;left:0;right:0;top:64px;padding:10px 20px;background:var(--panel);border-bottom:1px solid rgba(148,163,184,.12)}
+      .menu.open{display:grid}
+      .menu-btn{display:inline-flex}
+    }
+
+    /* ======= Hero ======= */
+    .hero{padding:80px 0 50px;border-bottom:1px solid rgba(148,163,184,.12);background:radial-gradient(1200px 600px at 50% -100px, rgba(14,165,233,.18), transparent 60%)}
+    .hero-inner{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+    @media(max-width:960px){.hero-inner{grid-template-columns:1fr}}
+    .hero-figure{background:var(--panel);border:1px solid rgba(148,163,184,.12);padding:18px;border-radius:20px;box-shadow:var(--shadow)}
+
+    /* ======= Componentes ======= */
+    details{background:var(--panel);border:1px solid rgba(148,163,184,.2);border-radius:12px;padding:14px}
+    summary{cursor:pointer;font-weight:700}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap}
+    .tab-btn{padding:10px 14px;border:1px solid rgba(148,163,184,.2);border-radius:999px;background:transparent;cursor:pointer}
+    .tab-btn.active{background:var(--brand);color:#fff;border-color:transparent}
+    .tab-panel{display:none}
+    .tab-panel.active{display:block}
+    .modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,.6);display:none;align-items:center;justify-content:center;padding:20px}
+    .modal{background:var(--panel);border-radius:16px;max-width:720px;width:100%;border:1px solid rgba(148,163,184,.25);box-shadow:var(--shadow)}
+    .modal header{position:static;background:transparent;border:0}
+
+    /* ======= Lista / Tabela ======= */
+    table{width:100%;border-collapse:collapse;overflow:hidden;border-radius:12px}
+    thead th{position:sticky;top:0;background:var(--panel-2);text-align:left;padding:12px;border-bottom:1px solid rgba(148,163,184,.25)}
+    td{padding:12px;border-bottom:1px solid rgba(148,163,184,.12)}
+    .table-tools{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+    .input{background:var(--panel);border:1px solid rgba(148,163,184,.25);padding:12px;border-radius:10px;width:100%}
+    .input:focus{outline:none;box-shadow:var(--ring)}
+    label{display:block;font-weight:700;margin-bottom:6px}
+    form .row{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    @media(max-width:720px){form .row{grid-template-columns:1fr}}
+
+    /* ======= Rodapé ======= */
+    footer{padding:40px 0;border-top:1px solid rgba(148,163,184,.12)}
+
+    /* ======= Acessibilidade e preferências ======= */
+    :focus-visible{outline:2px solid var(--brand-2);outline-offset:2px}
+    @media (prefers-reduced-motion: reduce){
+      *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    }
+
+    /* ======= Impressão ======= */
+    @media print{
+      header,.hero .actions,.modal-backdrop,.table-tools,.btn{display:none!important}
+      .card{break-inside:avoid}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header>
+    <div class="container nav" role="navigation" aria-label="Principal">
+      <a class="brand" href="#inicio" aria-label="Ir para o início">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3Z" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span>Template Extenso</span>
+      </a>
+      <nav>
+        <button class="menu-btn btn outline" aria-expanded="false" aria-controls="menu">Menu</button>
+        <div id="menu" class="menu" role="menu">
+          <a href="#sobre" role="menuitem">Sobre</a>
+          <a href="#servicos" role="menuitem">Serviços</a>
+          <a href="#portfolio" role="menuitem">Portfólio</a>
+          <a href="#precos" role="menuitem">Preços</a>
+          <a href="#blog" role="menuitem">Blog</a>
+          <a href="#faq" role="menuitem">FAQ</a>
+          <a href="#contato" role="menuitem">Contato</a>
+        </div>
+      </nav>
+      <div>
+        <button id="theme-toggle" class="btn ghost" aria-pressed="false" title="Alternar tema">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- HERO -->
+    <section id="inicio" class="hero">
+      <div class="container hero-inner">
+        <div>
+          <span class="tag" aria-hidden="true">Novo • HTML 100% Vanilla</span>
+          <h1 class="title">Um HTML extenso, moderno e sem dependências</h1>
+          <p class="subtitle">Inclui navegação sticky, componentes acessíveis (tabs, acordeão, modal), tabela filtrável, formulário validado, gráfico em canvas e mais.</p>
+          <div class="actions" style="display:flex;gap:12px;margin-top:20px">
+            <a href="#servicos" class="btn">Explorar componentes</a>
+            <button class="btn outline" data-open-modal="#modal-demo">Ver modal</button>
+          </div>
+
+          <div class="grid grid-3 mt-40">
+            <div class="card p-20">
+              <div class="muted">Performance</div>
+              <div class="kpi">~0 libs</div>
+              <p class="muted">Sem frameworks externos. CSS e JS minimalistas.</p>
+            </div>
+            <div class="card p-20">
+              <div class="muted">Acessível</div>
+              <div class="kpi">WCAG</div>
+              <p class="muted">Semântica, foco visível e ARIA onde importa.</p>
+            </div>
+            <div class="card p-20">
+              <div class="muted">Responsivo</div>
+              <div class="kpi">Mobile‑first</div>
+              <p class="muted">Grid fluido, tabelas e componentes adaptáveis.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-figure" aria-hidden="true">
+          <svg viewBox="0 0 600 380" role="img" aria-label="Ilustração geométrica">
+            <defs>
+              <linearGradient id="g" x1="0" x2="1">
+                <stop offset="0%" stop-color="var(--brand-2)" stop-opacity="0.7"/>
+                <stop offset="100%" stop-color="var(--brand)" stop-opacity="0.7"/>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="600" height="380" fill="url(#g)" opacity=".08"/>
+            <g transform="translate(60,40)">
+              <rect x="0" y="0" width="240" height="140" rx="16" fill="none" stroke="var(--brand)" opacity=".7"/>
+              <rect x="260" y="40" width="240" height="100" rx="16" fill="none" stroke="var(--brand)" opacity=".4"/>
+              <circle cx="120" cy="220" r="70" fill="none" stroke="var(--brand)" opacity=".5"/>
+              <circle cx="360" cy="240" r="90" fill="none" stroke="var(--brand)" opacity=".25"/>
+              <text x="20" y="30" fill="currentColor" style="font-weight:700">Canvas Chart</text>
+              <foreignObject x="20" y="50" width="560" height="260">
+                <div xmlns="http://www.w3.org/1999/xhtml" style="padding:10px;background:var(--panel);border:1px solid rgba(148,163,184,.2);border-radius:12px">
+                  <canvas id="chart" height="160" aria-label="Gráfico simples" role="img"></canvas>
+                </div>
+              </foreignObject>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre" class="section">
+      <div class="container grid grid-2">
+        <div class="card p-32">
+          <h2 class="title">Sobre o template</h2>
+          <p class="muted">Este documento demonstra um conjunto amplo de padrões e componentes para acelerar protótipos e páginas institucionais sem depender de bibliotecas externas.</p>
+          <ul>
+            <li>Estrutura semântica e seções organizadas</li>
+            <li>Componentes reusáveis em CSS e JS</li>
+            <li>Preferências de acessibilidade e impressão</li>
+          </ul>
+          <div class="tabs mt-40" role="tablist" aria-label="Exemplos">
+            <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="painel-a" id="tab-a">HTML</button>
+            <button class="tab-btn" role="tab" aria-selected="false" aria-controls="painel-b" id="tab-b">CSS</button>
+            <button class="tab-btn" role="tab" aria-selected="false" aria-controls="painel-c" id="tab-c">JS</button>
+          </div>
+          <div id="painel-a" class="tab-panel active" role="tabpanel" aria-labelledby="tab-a">
+            <pre><code>&lt;section id="sobre"&gt; ... &lt;/section&gt;</code></pre>
+          </div>
+          <div id="painel-b" class="tab-panel" role="tabpanel" aria-labelledby="tab-b">
+            <pre><code>.card{ background: var(--panel); border-radius: var(--radius); }</code></pre>
+          </div>
+          <div id="painel-c" class="tab-panel" role="tabpanel" aria-labelledby="tab-c">
+            <pre><code>document.querySelectorAll('.tab-btn').forEach( ... )</code></pre>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="card p-20">
+            <h3>Princípios</h3>
+            <p class="muted">Simplicidade, acessibilidade, performance e clareza visual.</p>
+            <details class="mt-40"><summary>Como usar</summary>
+              <p>Copie este arquivo e substitua os conteúdos das seções de acordo com seu projeto.</p>
+            </details>
+          </div>
+          <div class="card p-20">
+            <h3>Destaques</h3>
+            <ul>
+              <li>Menu móvel com <code>aria-expanded</code></li>
+              <li>Formulário com validação</li>
+              <li>Tabela com filtro</li>
+              <li>Modal e acordeões</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVIÇOS / COMPONENTES -->
+    <section id="servicos" class="section">
+      <div class="container">
+        <h2 class="title">Componentes inclusos</h2>
+        <p class="subtitle">Cards, acordeões, abas, modal, tabela, formulário, gráfico e mais.</p>
+        <div class="grid grid-4 mt-40">
+          <article class="card p-20"><h3>Cards</h3><p class="muted">Super versáteis para destacar conteúdos.</p></article>
+          <article class="card p-20"><h3>Acordeões</h3><p class="muted">Baseados em <code>&lt;details&gt;</code> e <code>&lt;summary&gt;</code>.</p></article>
+          <article class="card p-20"><h3>Abas</h3><p class="muted">Navegação de conteúdo sem recarregar a página.</p></article>
+          <article class="card p-20"><h3>Modal</h3><p class="muted">Com backdrop e foco controlado via JS.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFÓLIO -->
+    <section id="portfolio" class="section">
+      <div class="container">
+        <h2 class="title">Galeria/Portfólio</h2>
+        <div class="grid grid-3 mt-40" aria-live="polite">
+          <!-- Slots de imagens como placeholders SVG -->
+          <figure class="card p-20" tabindex="0">
+            <figcaption class="muted">Projeto A</figcaption>
+            <svg viewBox="0 0 400 220" role="img" aria-label="Projeto A"><rect width="400" height="220" rx="12" fill="var(--panel-2)"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="currentColor">400×220</text></svg>
+          </figure>
+          <figure class="card p-20" tabindex="0">
+            <figcaption class="muted">Projeto B</figcaption>
+            <svg viewBox="0 0 400 220" role="img" aria-label="Projeto B"><rect width="400" height="220" rx="12" fill="var(--panel-2)"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="currentColor">400×220</text></svg>
+          </figure>
+          <figure class="card p-20" tabindex="0">
+            <figcaption class="muted">Projeto C</figcaption>
+            <svg viewBox="0 0 400 220" role="img" aria-label="Projeto C"><rect width="400" height="220" rx="12" fill="var(--panel-2)"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="currentColor">400×220</text></svg>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- PREÇOS -->
+    <section id="precos" class="section">
+      <div class="container">
+        <h2 class="title">Planos e preços</h2>
+        <div class="grid grid-3 mt-40">
+          <div class="card p-32">
+            <h3>Básico</h3>
+            <p class="kpi">R$29<span class="muted">/mês</span></p>
+            <ul>
+              <li>1 projeto</li>
+              <li>Suporte via e-mail</li>
+              <li>Atualizações mensais</li>
+            </ul>
+            <button class="btn" data-open-modal="#modal-assinar">Assinar</button>
+          </div>
+          <div class="card p-32" aria-label="Plano recomendado">
+            <h3>Pro <span class="tag" style="margin-left:8px">Recomendado</span></h3>
+            <p class="kpi">R$79<span class="muted">/mês</span></p>
+            <ul>
+              <li>Projetos ilimitados</li>
+              <li>Suporte prioritário</li>
+              <li>Atualizações semanais</li>
+            </ul>
+            <button class="btn" data-open-modal="#modal-assinar">Assinar</button>
+          </div>
+          <div class="card p-32">
+            <h3>Empresa</h3>
+            <p class="kpi">Sob consulta</p>
+            <ul>
+              <li>Suporte dedicado</li>
+              <li>Onboarding</li>
+              <li>SLA personalizado</li>
+            </ul>
+            <button class="btn outline" data-open-modal="#modal-assinar">Falar com vendas</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOG -->
+    <section id="blog" class="section">
+      <div class="container">
+        <h2 class="title">Artigos</h2>
+        <div class="grid grid-3 mt-40">
+          <article class="card p-20"><h3>Boas práticas de HTML</h3><p class="muted">Estrutura, semântica e acessibilidade como base.</p><a class="btn ghost" href="#">Ler</a></article>
+          <article class="card p-20"><h3>CSS moderno</h3><p class="muted">Variáveis, grid e utilitários sob medida.</p><a class="btn ghost" href="#">Ler</a></article>
+          <article class="card p-20"><h3>JavaScript enxuto</h3><p class="muted">Interações focadas e progressivas.</p><a class="btn ghost" href="#">Ler</a></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ / ACORDEÕES -->
+    <section id="faq" class="section">
+      <div class="container">
+        <h2 class="title">Perguntas frequentes</h2>
+        <div class="grid grid-2 mt-40">
+          <details open>
+            <summary>Posso usar este template comercialmente?</summary>
+            <p>Sim, adapte e utilize conforme a necessidade do seu projeto.</p>
+          </details>
+          <details>
+            <summary>Como personalizar as cores?</summary>
+            <p>Edite as variáveis no <code>:root</code> para ajustar temas e paletas.</p>
+          </details>
+          <details>
+            <summary>Funciona offline?</summary>
+            <p>Sim, é um arquivo único sem dependências externas.</p>
+          </details>
+          <details>
+            <summary>É compatível com navegadores modernos?</summary>
+            <p>Sim, foi pensado para os principais navegadores atualizados.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- TABELA FILTRÁVEL -->
+    <section class="section">
+      <div class="container">
+        <h2 class="title">Tabela filtrável</h2>
+        <div class="table-tools">
+          <div style="flex:1">
+            <label for="filtro">Filtrar por nome</label>
+            <input id="filtro" class="input" type="search" placeholder="Digite para filtrar..." aria-controls="tabela-demo" aria-label="Filtro da tabela"/>
+          </div>
+          <button id="exportar" class="btn outline" title="Exportar CSV">Exportar CSV</button>
+        </div>
+        <div class="card p-20" role="region" aria-labelledby="tabela-titulo">
+          <h3 id="tabela-titulo" class="muted" style="margin-top:0">Dados fictícios</h3>
+          <table id="tabela-demo">
+            <thead><tr><th>Nome</th><th>Cargo</th><th>Status</th><th>Notas</th></tr></thead>
+            <tbody>
+              <tr><td>Ana</td><td>Designer</td><td>Ativa</td><td>92</td></tr>
+              <tr><td>Bruno</td><td>Dev Front-end</td><td>Ativa</td><td>88</td></tr>
+              <tr><td>Carla</td><td>Dev Back-end</td><td>Inativa</td><td>73</td></tr>
+              <tr><td>Daniel</td><td>PM</td><td>Ativa</td><td>95</td></tr>
+              <tr><td>Eduarda</td><td>QA</td><td>Ativa</td><td>81</td></tr>
+              <tr><td>Felipe</td><td>Data</td><td>Inativa</td><td>77</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMULÁRIO CONTATO -->
+    <section id="contato" class="section">
+      <div class="container grid grid-2">
+        <div class="card p-32">
+          <h2 class="title">Fale conosco</h2>
+          <p class="subtitle">Campos obrigatórios marcados com *</p>
+          <form id="form-contato" novalidate>
+            <div class="row">
+              <div>
+                <label for="nome">Nome *</label>
+                <input class="input" id="nome" name="nome" required placeholder="Seu nome" />
+                <small class="muted" data-err="nome" hidden>Informe seu nome.</small>
+              </div>
+              <div>
+                <label for="email">E-mail *</label>
+                <input class="input" id="email" name="email" type="email" required placeholder="voce@exemplo.com" />
+                <small class="muted" data-err="email" hidden>Informe um e-mail válido.</small>
+              </div>
+              <div>
+                <label for="assunto">Assunto</label>
+                <input class="input" id="assunto" name="assunto" placeholder="Opcional" />
+              </div>
+              <div>
+                <label for="tel">Telefone</label>
+                <input class="input" id="tel" name="tel" type="tel" inputmode="tel" placeholder="(00) 00000-0000" />
+              </div>
+            </div>
+            <div class="mt-40">
+              <label for="msg">Mensagem *</label>
+              <textarea class="input" id="msg" name="msg" required rows="5" placeholder="Como podemos ajudar?"></textarea>
+              <small class="muted" data-err="msg" hidden>Escreva uma mensagem.</small>
+            </div>
+            <div style="display:flex;gap:10px;align-items:center;margin-top:16px">
+              <input id="aceite" type="checkbox" required aria-describedby="aceite-desc" />
+              <label for="aceite" style="margin:0">Aceito os termos *</label>
+            </div>
+            <p id="aceite-desc" class="muted" style="margin-top:4px">Utilizamos seus dados apenas para retorno do contato.</p>
+            <div style="display:flex;gap:12px;margin-top:16px">
+              <button class="btn" type="submit">Enviar</button>
+              <button class="btn outline" type="reset">Limpar</button>
+            </div>
+          </form>
+        </div>
+        <aside class="card p-32" aria-label="Informações de contato">
+          <h3>Onde estamos</h3>
+          <p class="muted">Rua Exemplo, 123 — Natal/RN</p>
+          <svg viewBox="0 0 600 300" role="img" aria-label="Mapa estilizado">
+            <rect width="600" height="300" rx="14" fill="var(--panel-2)" />
+            <circle cx="300" cy="150" r="10" fill="var(--brand)" />
+            <text x="300" y="140" text-anchor="middle" fill="#fff" style="font-weight:700">Você está aqui</text>
+          </svg>
+          <h3 class="mt-40">Redes</h3>
+          <p><a class="btn ghost" href="#">@template</a></p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- MODAIS -->
+    <div class="modal-backdrop" id="modal-demo" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" aria-hidden="true">
+      <div class="modal">
+        <header class="p-20" style="display:flex;align-items:center;justify-content:space-between">
+          <h3 id="modal-titulo" style="margin:0">Exemplo de modal</h3>
+          <button class="btn outline" data-close-modal>Fechar</button>
+        </header>
+        <div class="p-32">
+          <p>Este modal demonstra foco, backdrop e acessibilidade com <code>aria-modal</code>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="modal-assinar" role="dialog" aria-modal="true" aria-labelledby="modal-assinar-titulo" aria-hidden="true">
+      <div class="modal">
+        <header class="p-20" style="display:flex;align-items:center;justify-content:space-between">
+          <h3 id="modal-assinar-titulo" style="margin:0">Assinar plano</h3>
+          <button class="btn outline" data-close-modal>Fechar</button>
+        </header>
+        <div class="p-32">
+          <form id="form-assinar">
+            <label for="plano">Escolha um plano</label>
+            <select id="plano" class="input">
+              <option>Básico</option>
+              <option>Pro</option>
+              <option>Empresa</option>
+            </select>
+            <button class="btn mt-40" type="submit">Continuar</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="grid grid-3">
+        <div>
+          <strong>Template Extenso</strong>
+          <p class="muted">HTML, CSS e JS puros. Personalize à vontade.</p>
+        </div>
+        <div>
+          <strong>Links</strong>
+          <ul>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#servicos">Componentes</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong>Newsletter</strong>
+          <form id="form-news">
+            <label for="news-email">Receba novidades</label>
+            <input id="news-email" class="input" type="email" placeholder="seu@email.com" required />
+            <button class="btn mt-40" type="submit">Inscrever</button>
+            <small id="news-feedback" class="muted" role="status" aria-live="polite"></small>
+          </form>
+        </div>
+      </div>
+      <p class="muted" style="margin-top:20px">© <span id="ano"></span> • Feito com HTML5</p>
+    </div>
+  </footer>
+
+  <button id="to-top" class="btn" style="position:fixed;right:20px;bottom:20px;display:none" title="Voltar ao topo">↑</button>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Template Extenso",
+    "url": "https://exemplo.local",
+    "logo": "",
+    "sameAs": ["https://example.com"]
+  }
+  </script>
+
+  <script>
+    // ===== Utilidades =====
+    const $ = (sel, el=document) => el.querySelector(sel);
+    const $$ = (sel, el=document) => Array.from(el.querySelectorAll(sel));
+
+    // Ano atual
+    $('#ano').textContent = new Date().getFullYear();
+
+    // Menu móvel
+    const menuBtn = $('.menu-btn');
+    const menu = $('#menu');
+    menuBtn.addEventListener('click', () => {
+      const open = menu.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+
+    // Theme toggle (salva em localStorage)
+    const themeBtn = $('#theme-toggle');
+    const THEME_KEY = 'pref-theme';
+    const applyTheme = (mode) => {
+      document.documentElement.style.colorScheme = mode;
+      themeBtn.setAttribute('aria-pressed', String(mode === 'dark'));
+    };
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved) applyTheme(saved);
+    themeBtn.addEventListener('click', () => {
+      const current = getComputedStyle(document.documentElement).colorScheme;
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next); localStorage.setItem(THEME_KEY, next);
+    });
+
+    // Tabs
+    $$('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
+      const container = btn.closest('.card');
+      $$('.tab-btn', container).forEach(b=>{b.classList.remove('active');b.setAttribute('aria-selected','false')});
+      $$('.tab-panel', container).forEach(p=>p.classList.remove('active'));
+      btn.classList.add('active'); btn.setAttribute('aria-selected','true');
+      const panel = $('#' + btn.getAttribute('aria-controls'));
+      panel.classList.add('active');
+    }));
+
+    // Modal
+    function openModal(id){
+      const back = $(id);
+      back.style.display = 'flex';
+      back.removeAttribute('aria-hidden');
+      back.dataset.prevFocus = document.activeElement ? document.activeElement.id || '' : '';
+      const firstBtn = back.querySelector('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])');
+      firstBtn && firstBtn.focus();
+    }
+    function closeModal(back){
+      back.style.display = 'none';
+      back.setAttribute('aria-hidden','true');
+      const prev = back.dataset.prevFocus && document.getElementById(back.dataset.prevFocus);
+      prev && prev.focus();
+    }
+    document.addEventListener('click', (e)=>{
+      const open = e.target.closest('[data-open-modal]');
+      if (open){ e.preventDefault(); openModal(open.getAttribute('data-open-modal')); }
+      if (e.target.matches('[data-close-modal]')){ closeModal(e.target.closest('.modal-backdrop')); }
+      if (e.target.classList.contains('modal-backdrop')){ closeModal(e.target); }
+    });
+    document.addEventListener('keydown',(e)=>{
+      if(e.key==='Escape') $$('.modal-backdrop').forEach(m=>{ if(m.style.display==='flex') closeModal(m); });
+    });
+
+    // Filtro da tabela
+    const filtro = $('#filtro');
+    filtro.addEventListener('input',()=>{
+      const q = filtro.value.toLowerCase();
+      $$('#tabela-demo tbody tr').forEach(tr=>{
+        const nome = tr.cells[0].textContent.toLowerCase();
+        tr.style.display = nome.includes(q) ? '' : 'none';
+      });
+    });
+
+    // Exportar CSV
+    $('#exportar').addEventListener('click',()=>{
+      const rows = [['Nome','Cargo','Status','Notas'], ...$$('#tabela-demo tbody tr').filter(tr=>tr.style.display!=='none').map(tr=>Array.from(tr.cells).map(td=>td.textContent))];
+      const csv = rows.map(r=>r.map(v=>`"${String(v).replaceAll('"','""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv],{type:'text/csv;charset=utf-8;'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href=url; a.download='dados.csv'; a.click(); URL.revokeObjectURL(url);
+    });
+
+    // Formulário contato (validação simples)
+    $('#form-contato').addEventListener('submit',(e)=>{
+      e.preventDefault();
+      let ok = true;
+      const nome=$('#nome'), email=$('#email'), msg=$('#msg'), aceite=$('#aceite');
+      const show=(id,show)=>$(`[data-err="${id}"]`).hidden=!show;
+      if(!nome.value.trim()){ ok=false; show('nome',true);} else show('nome',false);
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)){ ok=false; show('email',true);} else show('email',false);
+      if(!msg.value.trim()){ ok=false; show('msg',true);} else show('msg',false);
+      if(!aceite.checked){ ok=false; alert('Aceite os termos para continuar.'); }
+      if(ok){ alert('Mensagem enviada! (simulação)'); e.target.reset(); }
+    });
+
+    // Newsletter
+    $('#form-news').addEventListener('submit',(e)=>{
+      e.preventDefault();
+      const email = $('#news-email').value;
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return alert('E-mail inválido');
+      localStorage.setItem('news', email);
+      $('#news-feedback').textContent = 'Inscrição realizada com sucesso!';
+      e.target.reset();
+    });
+
+    // Botão voltar ao topo
+    const toTop = $('#to-top');
+    const onScroll = () => { toTop.style.display = window.scrollY > 500 ? 'inline-flex' : 'none'; };
+    window.addEventListener('scroll', onScroll);
+    toTop.addEventListener('click', ()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+    // Gráfico simples em canvas
+    (function(){
+      const el = $('#chart'); if(!el) return;
+      const ctx = el.getContext('2d');
+      const w = el.width = el.clientWidth * devicePixelRatio; const h = el.height = 160 * devicePixelRatio;
+      ctx.scale(devicePixelRatio, devicePixelRatio);
+      const data = [12, 22, 18, 30, 26, 40, 28];
+      const max = Math.max(...data) * 1.2; const step = (el.clientWidth-40) / (data.length-1);
+      ctx.translate(20,20);
+      // eixo
+      ctx.strokeStyle = 'rgba(148,163,184,.35)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0,120); ctx.lineTo(el.clientWidth-40,120); ctx.stroke();
+      // linha
+      ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--brand').trim();
+      ctx.lineWidth = 2; ctx.beginPath();
+      data.forEach((v,i)=>{const x=i*step, y=120 - (v/max)*100; i?ctx.lineTo(x,y):ctx.moveTo(x,y)}); ctx.stroke();
+      // pontos
+      ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--brand-2').trim();
+      data.forEach((v,i)=>{const x=i*step, y=120 - (v/max)*100; ctx.beginPath(); ctx.arc(x,y,3,0,Math.PI*2); ctx.fill();});
+    })();
+  </script>
+</body>
+</html>
